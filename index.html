@@ -657,6 +657,158 @@
     .sidebar-nav .nav-item { padding: 8px 2px; font-size: 9px; }
     .sidebar-nav .nav-icon { font-size: 18px; }
   }
+  /* === 日历图标按钮 === */
+  .calendar-btn {
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255,123,156,0.1), rgba(192,132,252,0.1));
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .calendar-btn:hover {
+    background: linear-gradient(135deg, rgba(255,123,156,0.2), rgba(192,132,252,0.15));
+    transform: scale(1.05);
+  }
+  /* === 日历弹窗 === */
+  .cal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.3);
+    z-index: 9998;
+    display: none;
+  }
+  .cal-overlay.show { display: block; }
+  .cal-modal {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg-card);
+    border-radius: 24px;
+    padding: 20px;
+    width: 92%;
+    max-width: 420px;
+    max-height: 85vh;
+    overflow-y: auto;
+    z-index: 9999;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    display: none;
+  }
+  .cal-modal.show { display: block; }
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .cal-title { font-size: 17px; font-weight: 700; color: var(--text); }
+  .cal-nav-btn {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-dim);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .cal-nav-btn:hover { background: var(--bg-card-hover); color: var(--accent); }
+  .cal-month-label {
+    font-size: 15px; font-weight: 600; color: var(--accent);
+    min-width: 100px; text-align: center;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .cal-weekday {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 4px 0;
+    font-weight: 500;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--text);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s;
+    background: #fef9fa;
+    border: 1px solid transparent;
+  }
+  .cal-day:hover { border-color: var(--accent-light); }
+  .cal-day.other-month { color: var(--text-muted); opacity: 0.4; }
+  .cal-day.today {
+    background: linear-gradient(135deg, var(--accent), #ff6b8a);
+    color: #fff;
+    font-weight: 700;
+  }
+  .cal-day.has-records { border-color: var(--success); }
+  .cal-day.has-records::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    width: 4px; height: 4px;
+    background: var(--success);
+    border-radius: 50%;
+  }
+  .cal-day.today.has-records::after { background: #fff; }
+  .cal-day.selected {
+    background: rgba(255,123,156,0.15);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .cal-records { border-top: 1px solid var(--border); padding-top: 14px; }
+  .cal-records-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .cal-record-item {
+    background: #fef9fa;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+  }
+  .cal-record-item .cal-rec-type { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 3px; }
+  .cal-record-item .cal-rec-content { font-size: 12px; color: var(--text-dim); line-height: 1.6; white-space: pre-wrap; }
+  .cal-empty-records { text-align: center; padding: 30px 10px; color: var(--text-muted); font-size: 13px; }
+  .cal-month-stats {
+    background: linear-gradient(135deg, rgba(255,123,156,0.05), rgba(192,132,252,0.05));
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cal-month-stat { text-align: center; min-width: 56px; }
+  .cal-month-stat .num { font-size: 18px; font-weight: 700; color: var(--accent); font-family: Georgia, serif; }
+  .cal-month-stat .label { font-size: 10px; color: var(--text-muted); }
+  .cal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    border: none;
+    background: var(--bg-card-hover);
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
 </style>
 </head>
 <body>
@@ -706,9 +858,14 @@
 <div class="main-area">
   <div class="top-bar">
     <div class="page-title" id="pageTitle">🌐 每日英语</div>
-    <div class="date-badge">
-      <span class="dot"></span>
-      <span id="todayDate"></span>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="date-badge">
+        <span class="dot"></span>
+        <span id="todayDate"></span>
+      </div>
+      <div class="calendar-btn" onclick="openCalendar()" title="查看打卡记录">
+        📅
+      </div>
     </div>
   </div>
   <div class="content">
@@ -1010,6 +1167,25 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- ===== 日历弹窗 ===== -->
+<div class="cal-overlay" id="calOverlay" onclick="closeCalendar()"></div>
+<div class="cal-modal" id="calModal">
+  <button class="cal-close" onclick="closeCalendar()">✕</button>
+  <div class="cal-header">
+    <div class="cal-title">📅 打卡日历</div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+      <div class="cal-month-label" id="calMonthLabel"></div>
+      <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+    </div>
+  </div>
+  <div class="cal-month-stats" id="calMonthStats"></div>
+  <div class="cal-grid" id="calGrid"></div>
+  <div class="cal-records" id="calRecords">
+    <div class="cal-empty-records">点击日期查看当天打卡记录</div>
+  </div>
+</div>
 
 <script>
 // ========== 数据存储 ==========
@@ -1609,6 +1785,138 @@ function renderInfjList() {
   el.innerHTML = list.slice(0, 20).map(q => `
     <div class="infq-quote"><div class="q-text">💜 ${q.quote}</div><div class="q-date">${q.date} ${q.time||''}</div></div>
   `).join('');
+}
+
+// ========== 日历打卡记录 ==========
+let calCurrentMonth = new Date();
+let calSelectedDate = null;
+
+function openCalendar() {
+  calCurrentMonth = new Date();
+  calSelectedDate = todayStr();
+  renderCalendar();
+  document.getElementById('calOverlay').classList.add('show');
+  document.getElementById('calModal').classList.add('show');
+}
+function closeCalendar() {
+  document.getElementById('calOverlay').classList.remove('show');
+  document.getElementById('calModal').classList.remove('show');
+}
+function changeMonth(delta) {
+  calCurrentMonth.setMonth(calCurrentMonth.getMonth() + delta);
+  renderCalendar();
+}
+function getAllRecordsByDate() {
+  // 汇总所有打卡记录，按日期归类
+  const records = {};
+  const add = (date, type, content) => {
+    if (!records[date]) records[date] = [];
+    records[date].push({ type, content });
+  };
+  // 成功日记
+  DB.get('success').forEach(s => add(s.date, '🌟 成功日记', s.text));
+  // 反思
+  DB.get('reflect').forEach(r => add(r.date, '📝 总结反思',
+    [r.summary, r.good ? '做得好: '+r.good : '', r.improve ? '可改进: '+r.improve : '', r.plan ? '明日计划: '+r.plan : ''].filter(x=>x).join('\n')));
+  // 读书
+  DB.get('reading').forEach(r => add(r.date, '📖 读书打卡',
+    `${r.title}${r.pages?' · '+r.pages:''}${r.minutes?' · '+r.minutes+'分钟':''}\n${r.notes?'摘抄: '+r.notes:''}${r.gain?'收获: '+r.gain:''}`));
+  // 每周成长
+  DB.get('growth').forEach(g => add(g.date || g.week, '🌱 每周成长',
+    `${g.category}\n${g.content}${g.apply?'\n应用: '+g.apply:''}`));
+  // 记账
+  DB.get('expense').forEach(e => add(e.date, '💰 记账',
+    `${e.type==='income'?'收入':'支出'} ¥${e.amount} · ${e.category}${e.note?' · '+e.note:''}`));
+  // 三餐
+  DB.get('meal').forEach(m => add(m.date, '🍽️ 三餐', `${m.type==='breakfast'?'早餐':m.type==='lunch'?'午餐':'晚餐'}${m.note?' · '+m.note:''}`));
+  // 大便
+  DB.get('poop').forEach(p => {
+    const d = p.time.split('T')[0];
+    add(d, '💩 大便记录', `类型${p.rating} · ${POOP_LABELS[p.rating]}${p.note?' · '+p.note:''}`);
+  });
+  // 练习
+  DB.get('practice').forEach(p => add(p.date, '🌐 英语练习', p.text));
+  // INFJ
+  DB.get('infj').forEach(q => add(q.date, '💜 INFJ金句', q.quote));
+  return records;
+}
+function renderCalendar() {
+  const year = calCurrentMonth.getFullYear();
+  const month = calCurrentMonth.getMonth();
+  const monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  document.getElementById('calMonthLabel').textContent = `${year}年${monthNames[month]}`;
+
+  const allRecords = getAllRecordsByDate();
+  const today = todayStr();
+
+  // 月度统计
+  const monthPrefix = `${year}-${String(month+1).padStart(2,'0')}`;
+  let monthDays = 0;
+  let monthRecords = 0;
+  Object.keys(allRecords).forEach(d => {
+    if (d.startsWith(monthPrefix)) {
+      monthDays++;
+      monthRecords += allRecords[d].length;
+    }
+  });
+  document.getElementById('calMonthStats').innerHTML = `
+    <div class="cal-month-stat"><div class="num">${monthDays}</div><div class="label">打卡天数</div></div>
+    <div class="cal-month-stat"><div class="num">${monthRecords}</div><div class="label">总记录数</div></div>
+    <div class="cal-month-stat"><div class="num">${allRecords[today]?.length || 0}</div><div class="label">今日记录</div></div>
+  `;
+
+  // 日历网格
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const daysInPrevMonth = new Date(year, month, 0).getDate();
+  const weekdays = ['日','一','二','三','四','五','六'];
+  let html = weekdays.map(w => `<div class="cal-weekday">${w}</div>`).join('');
+
+  // 上月填充
+  for (let i = firstDay - 1; i >= 0; i--) {
+    html += `<div class="cal-day other-month">${daysInPrevMonth - i}</div>`;
+  }
+  // 本月
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const hasRecords = allRecords[dateStr];
+    const isToday = dateStr === today;
+    const isSelected = dateStr === calSelectedDate;
+    let cls = 'cal-day';
+    if (hasRecords) cls += ' has-records';
+    if (isToday) cls += ' today';
+    if (isSelected && !isToday) cls += ' selected';
+    html += `<div class="${cls}" onclick="selectCalDate('${dateStr}')">${d}</div>`;
+  }
+  // 下月填充
+  const totalCells = firstDay + daysInMonth;
+  const remaining = (7 - totalCells % 7) % 7;
+  for (let i = 1; i <= remaining; i++) {
+    html += `<div class="cal-day other-month">${i}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+
+  // 显示选中日期的记录
+  renderCalRecords(allRecords);
+}
+function selectCalDate(dateStr) {
+  calSelectedDate = dateStr;
+  renderCalendar();
+}
+function renderCalRecords(allRecords) {
+  const records = allRecords[calSelectedDate] || [];
+  const el = document.getElementById('calRecords');
+  if (records.length === 0) {
+    el.innerHTML = `<div class="cal-empty-records">📅 ${calSelectedDate}<br>这天没有打卡记录</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="cal-records-title">📋 ${calSelectedDate} · ${records.length}条记录</div>` +
+    records.map(r => `
+      <div class="cal-record-item">
+        <div class="cal-rec-type">${r.type}</div>
+        <div class="cal-rec-content">${r.content}</div>
+      </div>
+    `).join('');
 }
 
 // ========== 初始化 ==========
